@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>黄斯亮 — 售前技术支持 · 11年 ToB/ToG 解决方案专家</title>
+	<meta name="description" content="黄斯亮个人简历：11年 ToB/ToG 服务经验，求职意向售前技术支持（哈尔滨，6-9K），具备需求分析、技术方案、POC演示、招投标述标与政企公关全链路闭环能力。" />
+	<link rel="icon" href="/wp-content/uploads/2025/02/Vector-8-150x150.png" sizes="32x32" />
+	<link rel="stylesheet" href="/assets/styles/custom.css" />
+</head>
+<body id="top">
+	<!-- Ambient Raycast-style top glow & subtle grid -->
+	<div class="rc-bg-layer" aria-hidden="true">
+		<div class="rc-glow rc-glow--crimson"></div>
+		<div class="rc-glow rc-glow--indigo"></div>
+		<div class="rc-grid"></div>
+	</div>
+
+	<!-- Subtle 400ms Pointer Motion Trail Canvas -->
+	<canvas id="kode-mouse-trail" class="kode-mouse-trail" aria-hidden="true"></canvas>
+
+	<!-- Real-Time 3D Smooth Silver H Custom Mouse Cursor -->
+	<div id="h-cursor-3d" class="h-cursor-3d" aria-hidden="true">
+		<canvas id="letter-h-cursor-canvas"></canvas>
+	</div>
+
+	<!-- Top Reading Progress Hairline -->
+	<div class="kode-progress-bar" aria-hidden="true">
+		<div id="kode-progress-fill" class="kode-progress-fill"></div>
+	</div>
+
+	<!-- Floating Glass Navbar with Live Page Indicator -->
+	<header class="rc-nav-wrap" id="rc-nav-wrap">
+		<nav class="rc-nav" aria-label="主导航">
+			<a href="#symbol" class="rc-brand" data-scroll-anchor>
+				<span class="rc-brand-icon" aria-hidden="true">H</span>
+				<span class="rc-brand-name">黄斯亮</span>
+				<span class="kode-scroll-counter" aria-label="当前页码">
+					<span>[</span><span id="kode-counter-num">01 / 08</span><span>]</span>
+				</span>
+			</a>
+
+			<div class="rc-nav-links">
+				<a href="#symbol" data-scroll-anchor data-nav-sec="symbol">个人符号</a>
+				<a href="#top" data-scroll-anchor data-nav-sec="top">首页速览</a>
+				<a href="#about" data-scroll-anchor data-nav-sec="about">核心优势</a>
+				<a href="#projects" data-scroll-anchor data-nav-sec="projects">标杆业绩</a>
+				<a href="#experience" data-scroll-anchor data-nav-sec="experience">工作履历</a>
+			</div>
+
+			<div class="rc-nav-actions">
+				<button type="button" id="btn_print_resume_top" class="rc-btn rc-btn--ghost rc-btn--sm">导出 PDF</button>
+				<a href="#contact" class="rc-btn rc-btn--primary rc-btn--sm" data-scroll-anchor>邀约面试</a>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Full-Page Chapter Pager (整页翻页控制器) -->
+	<aside class="kode-pager" aria-label="整页翻页器">
+		<button type="button" class="kode-pager-arrow" id="kode-page-prev" title="上一页 (↑ / PageUp)" aria-label="上一页">↑</button>
+		<div class="kode-pager-dots" id="kode-pager-dots">
+			<button type="button" class="kode-dot active" data-target="#symbol" data-label="01 个人符号" aria-label="个人符号"></button>
+			<button type="button" class="kode-dot" data-target="#top" data-label="02 首页速览" aria-label="首页速览"></button>
+			<button type="button" class="kode-dot" data-target="#about" data-label="03 核心优势" aria-label="核心优势"></button>
+			<button type="button" class="kode-dot" data-target="#projects" data-label="04 标杆业绩" aria-label="标杆业绩"></button>
+			<button type="button" class="kode-dot" data-target="#expertise" data-label="05 能力矩阵" aria-label="能力矩阵"></button>
+			<button type="button" class="kode-dot" data-target="#experience" data-label="06 工作履历" aria-label="工作履历"></button>
+			<button type="button" class="kode-dot" data-target="#education" data-label="07 教育资质" aria-label="教育资质"></button>
+			<button type="button" class="kode-dot" data-target="#contact" data-label="08 联系邀约" aria-label="联系邀约"></button>
+		</div>
+		<button type="button" class="kode-pager-arrow" id="kode-page-next" title="下一页 (↓ / PageDown)" aria-label="下一页">↓</button>
+	</aside>
+
+	<main class="rc-main">
+		<!-- Page 1: KODE-Inspired Personal Symbol Showcase (统一暗黑科技主题 + 巨幅姓名 + 3D 碎裂银色 H) -->
+		<section id="symbol" class="kode-symbol-page rc-fullpage" data-chapter="symbol">
+			<div class="kode-symbol-bg-type" aria-hidden="true">
+				<div class="kode-name-sub">HUANG SILIANG</div>
+				<div class="kode-type-name">黄斯亮</div>
+				<div class="kode-name-sub">PRE-SALES TECHNICAL SUPPORT · 11Y TOB / TOG</div>
+			</div>
+
+			<div class="kode-symbol-canvas-wrap" id="kode-symbol-wrap">
+				<canvas id="symbol-shatter-canvas"></canvas>
+				<div class="kode-drag-reticle" id="kode-drag-reticle" aria-hidden="true">
+					<span>HOLD AND DRAG</span>
+				</div>
+			</div>
+
+			<div class="kode-symbol-footer">
+				<div class="kode-sym-meta">HUANG SILIANG · PRE-SALES ARCHITECT</div>
+				<a href="#top" data-scroll-anchor class="kode-scroll-more">SCROLL FOR MORE ↓</a>
+				<div class="kode-sym-meta">[ 38 SHARDS · WEBGL ]</div>
+			</div>
+		</section>
+
+		<!-- Page 2: Hero & HR 5-Second Executive Summary -->
+		<section class="rc-hero rc-fullpage" data-chapter="top">
+			<div class="rc-container">
+				<div class="rc-pill-badge" data-reveal>
+					<span class="rc-status-dot"></span>
+					<span>哈尔滨 · 随时到岗</span>
+					<span class="rc-pill-sep"></span>
+					<span class="rc-pill-accent">求职意向：售前技术支持 · 6-9K</span>
+				</div>
+
+				<h1 class="rc-hero-title" data-reveal data-drift-line>
+					懂技术的政企售前<br />
+					能落地的全链路方案专家
+				</h1>
+
+				<p class="rc-hero-subtitle" data-reveal>
+					11年 ToB / ToG 实战积淀，完整覆盖<strong>需求调研 → 方案设计 → POC 演示 → 招投标述标 → 政企公关与交付验收</strong>。<br class="rc-hide-sm" />
+					自带<strong>大型制造 + 世界500强 + 一线数字化售前</strong>复合履历，入职即可独立扛项目、助推成单。
+				</p>
+
+				<div class="rc-hero-cta" data-reveal>
+					<a href="#contact" class="rc-btn rc-btn--primary rc-btn--lg" data-scroll-anchor>
+						<span>立即联系 / 约面</span>
+						<span class="rc-kbd">17597322217</span>
+					</a>
+					<button type="button" id="btn_print_resume" class="rc-btn rc-btn--secondary rc-btn--lg">
+						<span>打印 / 导出 PDF 简历</span>
+						<span class="rc-kbd">Ctrl P</span>
+					</button>
+				</div>
+
+				<!-- HR / 老板 5秒速览核心指标条 -->
+				<div class="rc-kpi-strip" data-reveal>
+					<div class="rc-kpi-item">
+						<div class="rc-kpi-val">11年</div>
+						<div class="rc-kpi-label">ToB / ToG 政企实战</div>
+					</div>
+					<div class="rc-kpi-item">
+						<div class="rc-kpi-val">3大标杆</div>
+						<div class="rc-kpi-label">高校数字化独立交付</div>
+					</div>
+					<div class="rc-kpi-item">
+						<div class="rc-kpi-val">全流程闭环</div>
+						<div class="rc-kpi-label">方案 · 演示 · 标书 · 述标</div>
+					</div>
+					<div class="rc-kpi-item">
+						<div class="rc-kpi-val">工科 + 双碳</div>
+						<div class="rc-kpi-label">哈理工本科 · 高级碳排师</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 2: 核心优势 (老板视角：我能为团队带来什么价值) -->
+		<section id="about" class="rc-section rc-fullpage" data-chapter="about">
+			<div class="rc-container">
+				<div class="rc-section-head" data-reveal>
+					<div class="rc-eyebrow" data-scramble>02 / CORE VALUE</div>
+					<h2 class="rc-section-title" data-drift-line>为什么选我：技术说服与商务推进双轮驱动</h2>
+					<p class="rc-section-desc">
+						既能在一线独立输出标书、做 POC 演示与述标答辩，又能站在政企公关与高层接待视角协同销售打单。
+					</p>
+				</div>
+
+				<div class="rc-bento-grid">
+					<article class="rc-card rc-bento-3" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-icon-box">01</span>
+							<span class="rc-chip">ToB / ToG 双视角</span>
+						</div>
+						<h3 class="rc-card-title">10年政企服务全链路贯通</h3>
+						<p class="rc-card-text">
+							横跨一线售前（需求分析 → 方案设计 → 演示 → 招投标 → 交付）与总裁助理（对外公关、政府对接、商务接待），能同时从「技术说服」与「商务推进」两侧发力，加速复杂订单签约。
+						</p>
+					</article>
+
+					<article class="rc-card rc-bento-3" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-icon-box">02</span>
+							<span class="rc-chip">即插即用</span>
+						</div>
+						<h3 class="rc-card-title">售前全流程独立闭环能力</h3>
+						<p class="rc-card-text">
+							可独立完成需求分析报告、技术方案书、可行性报告与技术标书，并支撑 POC 验证、产品演示、述标与技术澄清，具备「从商机到签约」的完整单兵交付能力。
+						</p>
+					</article>
+
+					<article class="rc-card rc-bento-2" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-icon-box">03</span>
+							<span class="rc-chip">政企攻坚</span>
+						</div>
+						<h3 class="rc-card-title">强政企公关与高层接待</h3>
+						<p class="rc-card-text">
+							曾操盘区委书记级调研会议筹备落地，熟悉政府工作流程与接待规范，擅长攻坚高门槛 ToG / 高校客户。
+						</p>
+					</article>
+
+					<article class="rc-card rc-bento-2" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-icon-box">04</span>
+							<span class="rc-chip">文档 + 述标</span>
+						</div>
+						<h3 class="rc-card-title">方案产出与临场表达双强</h3>
+						<p class="rc-card-text">
+							精通 CAD、PPT、Word、Excel，稳定产出高质量技术方案与标书；普通话二甲，临场表达流畅，胜任需求澄清与述标答辩。
+						</p>
+					</article>
+
+					<article class="rc-card rc-bento-2" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-icon-box">05</span>
+							<span class="rc-chip">垂直行业理解</span>
+						</div>
+						<h3 class="rc-card-title">工科出身 + 高级碳排师</h3>
+						<p class="rc-card-text">
+							机械设计及其自动化工科本科 + 碳排放管理师（高级），在智能制造、能源环保、工业数字化售前中自带行业理解壁垒。
+						</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 3: 标杆项目业绩 (全部展开，不折叠，按 STAR 结构清晰展示) -->
+		<section id="projects" class="rc-section rc-fullpage" data-chapter="projects">
+			<div class="rc-container">
+				<div class="rc-section-head" data-reveal>
+					<div class="rc-eyebrow" data-scramble>03 / SELECTED PROJECTS</div>
+					<h2 class="rc-section-title" data-drift-line>标杆项目交付业绩（全部展开）</h2>
+					<p class="rc-section-desc">
+						在上海三兴科技有限公司独立主导的三大高校数字化项目，从前期方案、现场采集到联调验收完整闭环。
+					</p>
+				</div>
+
+				<div class="rc-project-list">
+					<!-- Project 1 -->
+					<article class="rc-project-card" data-reveal data-spotlight>
+						<div class="rc-project-content">
+							<div class="rc-project-meta">
+								<span class="rc-mono-idx">001</span>
+								<span class="rc-chip">数字教育</span>
+								<span class="rc-chip">AI 数字人</span>
+								<span class="rc-chip rc-chip--ok">已验收上线</span>
+							</div>
+							<h3 class="rc-project-title">哈尔滨铁道职业技术学院 · 数字人课程项目</h3>
+							<ul class="rc-star-list">
+								<li><strong>前期方案：</strong>负责项目全流程技术方案输出，完成前期需求调研与整体方案编制。</li>
+								<li><strong>实地统筹：</strong>统筹开展数字人原型人物声音采集、形象素材实地采集工作。</li>
+								<li><strong>交付结果：</strong>主导后期数字人模型生成、内容调试与功能联调，顺利完成验收交付，保障课程资源上线。</li>
+							</ul>
+							<div class="rc-project-tags">
+								<span>全流程技术方案</span>
+								<span>实地音视频采集</span>
+								<span>模型生成与联调</span>
+								<span>验收上线交付</span>
+							</div>
+						</div>
+						<div class="rc-project-media">
+							<img src="/wp-content/uploads/2025/02/home_eth.webp" alt="哈尔滨铁道职业技术学院数字人课程项目" loading="lazy" />
+						</div>
+					</article>
+
+					<!-- Project 2 (with 360° Interactive Panorama) -->
+					<article class="rc-project-card" data-reveal data-spotlight>
+						<div class="rc-project-content">
+							<div class="rc-project-meta">
+								<span class="rc-mono-idx">002</span>
+								<span class="rc-chip">虚拟仿真</span>
+								<span class="rc-chip">360° 全景实训</span>
+								<span class="rc-chip rc-chip--ok">已稳定落地</span>
+							</div>
+							<h3 class="rc-project-title">内蒙古化工职业学院 · 实训漫游项目</h3>
+							<ul class="rc-star-list">
+								<li><strong>方案策划：</strong>承担项目前期整体方案策划与输出工作，明确实训漫游交互与内容架构。</li>
+								<li><strong>现场采集：</strong>赴项目现场完成实训场景视频录制、实景全景影像拍摄等一手素材采集。</li>
+								<li><strong>交付结果：</strong>负责漫游程序功能测试、Bug 复核与版本迭代优化，配合调试保障系统稳定可用与落地。</li>
+							</ul>
+							<div class="rc-project-tags">
+								<span>整体方案策划</span>
+								<span>现场全景拍摄</span>
+								<span>功能测试与 Bug 复核</span>
+								<span>版本迭代落地</span>
+							</div>
+						</div>
+						<div class="rc-project-media rc-pano-box" data-pano-src="/resume/nmg-chem-panorama.jpg">
+							<canvas class="rc-pano-canvas" aria-label="内蒙古化工职业学院 360° 实训漫游实景"></canvas>
+							<img class="rc-pano-fallback" src="/resume/nmg-chem-panorama.jpg" alt="内蒙古化工职业学院实训漫游项目" loading="lazy" />
+							<div class="rc-pano-badge">
+								<span class="rc-pano-dot"></span>
+								<span>360° 实景漫游 · 拖拽环视</span>
+							</div>
+						</div>
+					</article>
+
+					<!-- Project 3 -->
+					<article class="rc-project-card" data-reveal data-spotlight>
+						<div class="rc-project-content">
+							<div class="rc-project-meta">
+								<span class="rc-mono-idx">003</span>
+								<span class="rc-chip">数字出版</span>
+								<span class="rc-chip">非遗数字化</span>
+								<span class="rc-chip rc-chip--ok">多方协同推进</span>
+							</div>
+							<h3 class="rc-project-title">黑龙江艺术职业学院 · 非遗数字教材项目</h3>
+							<ul class="rc-star-list">
+								<li><strong>商务与报价：</strong>完成前期方案设计输出，对接出版社开展商务对接与需求对齐，编制项目报价文件。</li>
+								<li><strong>体系梳理：</strong>中期输出标准化产品说明书与数字资源明细清单，梳理非遗数字化资源体系。</li>
+								<li><strong>交付推进：</strong>统筹协调院校、出版社与制作团队多方推进，助力非遗数字教材项目有序落地。</li>
+							</ul>
+							<div class="rc-project-tags">
+								<span>出版社商务对接</span>
+								<span>项目报价编制</span>
+								<span>产品说明书输出</span>
+								<span>资源体系梳理</span>
+							</div>
+						</div>
+						<div class="rc-project-media">
+							<img src="/wp-content/uploads/2025/01/grd_nr_2.webp" alt="黑龙江艺术职业学院非遗数字教材项目" loading="lazy" />
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 4: 核心能力矩阵 -->
+		<section id="expertise" class="rc-section rc-fullpage" data-chapter="expertise">
+			<div class="rc-container">
+				<div class="rc-section-head" data-reveal>
+					<div class="rc-eyebrow" data-scramble>04 / CORE CAPABILITIES</div>
+					<h2 class="rc-section-title" data-drift-line>售前全周期能力矩阵</h2>
+					<p class="rc-section-desc">
+						从商机挖掘到签单交接、内部赋能的完整售前打法，可直接复用至团队日常项目运作。
+					</p>
+				</div>
+
+				<div class="rc-cap-grid">
+					<div class="rc-card rc-cap-card" data-reveal data-spotlight>
+						<div>
+							<div class="rc-cap-num">01 / ANALYSIS</div>
+							<h3 class="rc-card-title">需求分析与方案设计</h3>
+							<p class="rc-card-text">深入拜访客户挖掘业务痛点，独立输出需求分析报告、技术方案书与可行性报告。</p>
+						</div>
+						<div class="rc-cap-chips"><span>需求调研</span><span>技术方案书</span><span>可行性报告</span></div>
+					</div>
+					<div class="rc-card rc-cap-card" data-reveal data-spotlight>
+						<div>
+							<div class="rc-cap-num">02 / BIDDING</div>
+							<h3 class="rc-card-title">产品演示与招投标</h3>
+							<p class="rc-card-text">主导 POC 验证与差异化现场演示，编写技术标书并胜任述标答辩、竞品分析与技术澄清。</p>
+						</div>
+						<div class="rc-cap-chips"><span>POC / Demo</span><span>技术标书</span><span>述标答辩</span></div>
+					</div>
+					<div class="rc-card rc-cap-card" data-reveal data-spotlight>
+						<div>
+							<div class="rc-cap-num">03 / TOG &amp; PR</div>
+							<h3 class="rc-card-title">政企公关与资源协同</h3>
+							<p class="rc-card-text">熟悉政府流程与高层接待规范，操盘区委书记级调研会议落地，擅长攻坚高门槛 ToG 客户。</p>
+						</div>
+						<div class="rc-cap-chips"><span>政府对接</span><span>高层接待</span><span>商务协同</span></div>
+					</div>
+					<div class="rc-card rc-cap-card" data-reveal data-spotlight>
+						<div>
+							<div class="rc-cap-num">04 / TOOLS</div>
+							<h3 class="rc-card-title">行业理解与专业工具</h3>
+							<p class="rc-card-text">精通 CAD、PPT、Word、Excel 高质量输出，兼具智能制造与能源环保垂直行业背景。</p>
+						</div>
+						<div class="rc-cap-chips"><span>CAD / Office</span><span>智能制造</span><span>能源双碳</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 5: 工作履历 (每段经历附带“对售前岗位的核心赋能”标签，便于HR与老板快速串联价值) -->
+		<section id="experience" class="rc-section rc-fullpage" data-chapter="experience">
+			<div class="rc-container">
+				<div class="rc-section-head" data-reveal>
+					<div class="rc-eyebrow" data-scramble>05 / EXPERIENCE</div>
+					<h2 class="rc-section-title" data-drift-line>十一年跨行业职业履历</h2>
+					<p class="rc-section-desc">
+						大型合资车企（懂工业合规）→ 世界500强（懂政企申报与公关）→ 科技企业（一线售前独立闭环），履历高度互补。
+					</p>
+				</div>
+
+				<div class="rc-timeline">
+					<article class="rc-card rc-role-card" data-reveal data-spotlight>
+						<div class="rc-role-top">
+							<div>
+								<h3 class="rc-role-company">上海三兴科技有限公司</h3>
+								<div class="rc-role-subline">
+									<span class="rc-role-title">售前技术支持</span>
+									<span class="rc-role-value-tag">核心沉淀：售前全流程独立闭环与高校数字化交付</span>
+								</div>
+							</div>
+							<span class="rc-kbd rc-period-badge">2023.05 – 2026.08</span>
+						</div>
+						<ul class="rc-role-list">
+							<li><strong>需求分析与方案设计：</strong>配合销售拜访客户，深入理解客户业务场景与痛点，输出需求分析报告、贴合场景的技术方案书及可行性报告。</li>
+							<li><strong>产品演示与招投标支持：</strong>负责 POC、产品 Demo 与差异化现场演示；编写技术标书，响应招标文件技术要求并参与述标与技术澄清。</li>
+							<li><strong>商务协同、交接与赋能：</strong>处理技术异议与竞品分析，提炼差异化优势；签约后完整交接需求与承诺至交付团队，并对销售团队进行产品技术培训与标杆案例沉淀。</li>
+						</ul>
+					</article>
+
+					<article class="rc-card rc-role-card" data-reveal data-spotlight>
+						<div class="rc-role-top">
+							<div>
+								<h3 class="rc-role-company">正威国际集团</h3>
+								<div class="rc-role-subline">
+									<span class="rc-role-title">项目申报专员</span>
+									<span class="rc-role-value-tag">核心沉淀：世界500强政企申报、高层文稿与商务公关</span>
+								</div>
+							</div>
+							<span class="rc-kbd rc-period-badge">2020.12 – 2022.12</span>
+						</div>
+						<ul class="rc-role-list">
+							<li><strong>政策申报与政企关系：</strong>负责政策资料汇总、各类项目申报材料编撰及政策申请提报；维护公司对外政府关系、合作企业沟通交流及资源对接。</li>
+							<li><strong>高层文稿与大型公关：</strong>负责总经理对外往来邮件、专业性报告、PPT 及综合性业务报告编写；策划组织大型商务公关活动与商务接待，制定完善接待管理制度并贯彻执行。</li>
+							<li><strong>行政体系与预算控制：</strong>负责中心行政人事管理、行政管理体系优化与费用预算控制，推动行政工作规范化与标准化。</li>
+						</ul>
+					</article>
+
+					<article class="rc-card rc-role-card" data-reveal data-spotlight>
+						<div class="rc-role-top">
+							<div>
+								<h3 class="rc-role-company">北京现代汽车有限公司</h3>
+								<div class="rc-role-subline">
+									<span class="rc-role-title">安全评价师</span>
+									<span class="rc-role-value-tag">核心沉淀：大型制造厂区安全合规、安评环评与政府汇报</span>
+								</div>
+							</div>
+							<span class="rc-kbd rc-period-badge">2015.09 – 2020.06</span>
+						</div>
+						<ul class="rc-role-list">
+							<li><strong>安评环评与政府汇报：</strong>负责项目安评环评资料汇总与提报，协助维护对外政府与合作企业关系，对接政府主管部门完成每季度安全汇报及厂区安全抽查。</li>
+							<li><strong>安全监察与整改方案：</strong>制定完善安全管理制度和巡检流程，开展厂区各部门安全环保监察，依据消防、环保、安全条例制定整改方案。</li>
+							<li><strong>培训组织与材料编撰：</strong>负责本部安全例会、厂区巡检安排、员工安全培训组织，以及安全报告、合同评审材料与物资申请提报。</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 6: 教育经历 & 资格证书 -->
+		<section id="education" class="rc-section rc-fullpage" data-chapter="education">
+			<div class="rc-container">
+				<div class="rc-section-head" data-reveal>
+					<div class="rc-eyebrow" data-scramble>06 / EDUCATION &amp; CERTIFICATIONS</div>
+					<h2 class="rc-section-title" data-drift-line>教育背景与专业资质</h2>
+				</div>
+
+				<div class="rc-edu-grid">
+					<div class="rc-card rc-edu-card" data-reveal data-spotlight>
+						<div class="rc-card-head">
+							<span class="rc-chip">本科 · 全日制</span>
+							<span class="rc-kbd">2011 – 2015</span>
+						</div>
+						<h3 class="rc-edu-school">哈尔滨理工大学</h3>
+						<div class="rc-edu-major">机械设计及其自动化</div>
+						<p class="rc-card-text">
+							扎实的工科机械与自动化专业基础，结合十一年产业与政企实战，在智能制造、工业数字化及能源环保类售前项目中具备天然的技术理解力。
+						</p>
+					</div>
+
+					<div class="rc-card rc-cert-card" data-reveal data-spotlight>
+						<div class="rc-cert-row">
+							<div>
+								<div class="rc-cert-name">碳排放管理师（高级）</div>
+								<div class="rc-cert-sub">双碳与能源环保垂直行业高级专业资质</div>
+							</div>
+							<span class="rc-kbd">高级</span>
+						</div>
+						<div class="rc-cert-row">
+							<div>
+								<div class="rc-cert-name">普通话二级甲等证书</div>
+								<div class="rc-cert-sub">标准流畅表达，胜任方案讲解与述标答辩</div>
+							</div>
+							<span class="rc-kbd">二甲</span>
+						</div>
+						<div class="rc-cert-row">
+							<div>
+								<div class="rc-cert-name">机动车驾驶证 C1 证</div>
+								<div class="rc-cert-sub">支持高效出差、客户现场拜访与实地调研</div>
+							</div>
+							<span class="rc-kbd">C1</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Page 7: Contact CTA & Footer -->
+		<section id="contact" class="rc-section rc-section--contact rc-fullpage" data-chapter="contact">
+			<div class="rc-container">
+				<div class="rc-cta-box" data-reveal data-spotlight>
+					<div class="rc-eyebrow" data-scramble>07 / GET IN TOUCH</div>
+					<h2 class="rc-cta-title">期待加入您的团队，共创标杆业绩</h2>
+					<p class="rc-cta-desc">
+						求职意向：售前技术支持 · 期望城市：哈尔滨 · 期望薪资：6-9K · 状态：随时到岗，欢迎 HR 与业务负责人直接致电或邮件邀约面试。
+					</p>
+
+					<div class="rc-contact-grid">
+						<div class="rc-contact-item">
+							<span class="rc-contact-label">电话 / 微信同号</span>
+							<div class="rc-contact-val">
+								<a href="tel:17597322217">17597322217</a>
+								<button type="button" class="rc-copy-btn" data-copy="17597322217">复制</button>
+							</div>
+						</div>
+						<div class="rc-contact-item">
+							<span class="rc-contact-label">电子邮箱</span>
+							<div class="rc-contact-val">
+								<a href="mailto:120004804@qq.com">120004804@qq.com</a>
+								<button type="button" class="rc-copy-btn" data-copy="120004804@qq.com">复制</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="rc-hero-cta">
+						<a href="mailto:120004804@qq.com?subject=面试邀约 - 售前技术支持（黄斯亮）" class="rc-btn rc-btn--primary rc-btn--lg">
+							发送邮件邀约
+						</a>
+						<a href="tel:17597322217" class="rc-btn rc-btn--secondary rc-btn--lg">
+							直接拨打电话
+						</a>
+					</div>
+				</div>
+
+				<footer class="rc-footer rc-footer--inline">
+					<div class="rc-footer-inner">
+						<div class="rc-footer-left">
+							<span class="rc-brand-icon rc-brand-icon--sm" aria-hidden="true">H</span>
+							<span>黄斯亮 · 个人简历网站</span>
+						</div>
+						<div class="rc-footer-right">
+							<span>哈尔滨 · 售前技术支持 · 6-9K</span>
+							<span class="rc-dot-sep">·</span>
+							<span>© 2026 HUANG SILIANG</span>
+						</div>
+					</div>
+				</footer>
+			</div>
+		</section>
+	</main>
+
+	<!-- Three.js Bundle -->
+	<script type="module" src="/assets/scripts/app.js"></script>
+	<script src="/assets/scripts/custom.js" defer></script>
+</body>
+</html>

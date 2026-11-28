@@ -1,0 +1,1516 @@
+/* ==========================================================================
+   Raycast-Inspired Typography & Bento Layout System — 黄斯亮个人简历网页
+   ========================================================================== */
+
+:root {
+  --rc-bg: #07080a;
+  --rc-bg-elevated: rgba(255, 255, 255, 0.03);
+  --rc-bg-hover: rgba(255, 255, 255, 0.055);
+  --rc-border: rgba(255, 255, 255, 0.085);
+  --rc-border-hover: rgba(255, 255, 255, 0.18);
+  --rc-text: #ffffff;
+  --rc-text-muted: #9c9c9d;
+  --rc-text-subtle: #6e6f74;
+  --rc-accent: #ff6363;
+  --rc-accent-soft: rgba(255, 99, 99, 0.14);
+  --rc-radius-md: 12px;
+  --rc-radius-lg: 16px;
+  --rc-radius-xl: 22px;
+  --rc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --rc-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rc-bg);
+  color: var(--rc-text);
+  font-family: var(--rc-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--rc-bg);
+  color: var(--rc-text);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Raycast Ambient Dark Background (Obsidian + Crimson/Indigo Spotlight + Grid)
+   ========================================================================== */
+.rc-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rc-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+}
+
+.rc-glow--crimson {
+  top: -180px;
+  left: 50%;
+  width: min(860px, 95vw);
+  height: 460px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 99, 99, 0.20) 0%, rgba(124, 58, 237, 0.12) 45%, transparent 72%);
+}
+
+.rc-glow--indigo {
+  top: 42vh;
+  left: 50%;
+  width: min(960px, 100vw);
+  height: 520px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.11) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+}
+
+.rc-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* ==========================================================================
+   Layout Container
+   ========================================================================== */
+.rc-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.rc-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Page 1: KODE-Inspired Personal Symbol Showcase (统一深黑曜石主题 + 巨幅「黄斯亮」+ 3D 碎裂银色 H)
+   ========================================================================== */
+.kode-symbol-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 48%, rgba(255, 99, 99, 0.12) 0%, rgba(99, 102, 241, 0.09) 38%, rgba(7, 8, 10, 0.96) 76%),
+    var(--rc-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  z-index: 2;
+}
+
+.kode-symbol-bg-type {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  pointer-events: none;
+  z-index: 1;
+  padding: 64px 3vw 56px;
+}
+
+.kode-type-name {
+  font-family: var(--rc-font-sans);
+  font-weight: 800;
+  font-size: clamp(88px, 24vw, 330px);
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  text-indent: 0.06em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.16);
+}
+
+.kode-name-sub {
+  font-family: var(--rc-font-mono);
+  font-size: clamp(11px, 1.05vw, 14px);
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  color: rgba(255, 255, 255, 0.34);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kode-symbol-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+}
+
+.kode-symbol-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#symbol-shatter-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Circular "HOLD AND DRAG" Reticle (KODE Signature) */
+.kode-drag-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.kode-drag-reticle span {
+  font-family: var(--rc-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.kode-drag-reticle.is-dragging {
+  width: 164px;
+  height: 164px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+}
+
+.kode-symbol-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 5;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--rc-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.kode-scroll-more {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.kode-scroll-more:hover {
+  background: rgba(0, 0, 0, 0.38);
+  transform: translateY(2px);
+}
+
+@media (max-width: 720px) {
+  .kode-sym-meta { display: none; }
+  .kode-symbol-footer { justify-content: center; }
+  .kode-drag-reticle { width: 108px; height: 108px; }
+}
+
+/* ==========================================================================
+   Raycast Floating Glass Navbar
+   ========================================================================== */
+.rc-nav-wrap {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0 20px;
+}
+
+.rc-nav {
+  max-width: 1120px;
+  height: 58px;
+  margin: 0 auto;
+  padding: 0 14px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 14px;
+  background: rgba(15, 16, 20, 0.72);
+  border: 1px solid var(--rc-border);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.rc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.rc-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6363 0%, #d946ef 100%);
+  box-shadow: 0 4px 14px rgba(255, 99, 99, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.rc-brand-icon--sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.rc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.rc-nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rc-text-muted);
+  transition: color 0.18s ease;
+}
+
+.rc-nav-links a:hover,
+.rc-nav-links a.is-active {
+  color: var(--rc-text);
+}
+
+/* ==========================================================================
+   Real-Time 3D Smooth Silver H Custom Cursor (桌面端专属 3D 银色 H 鼠标指针)
+   ========================================================================== */
+.h-cursor-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+  transition: opacity 0.2s ease;
+}
+
+.h-cursor-3d.is-visible {
+  opacity: 1;
+}
+
+.h-cursor-3d canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-cursor-3d.is-hover canvas {
+  transform: scale(1.24);
+}
+
+.h-cursor-3d.is-down canvas {
+  transform: scale(0.86);
+}
+
+@media (pointer: fine) {
+  body.has-h-cursor,
+  body.has-h-cursor a,
+  body.has-h-cursor button,
+  body.has-h-cursor .kode-symbol-canvas-wrap,
+  body.has-h-cursor .rc-pano-box {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .h-cursor-3d {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   KODE Immersive Motion & Paging Extensions
+   ========================================================================== */
+.kode-mouse-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.kode-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.kode-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff6363 0%, #c084fc 55%, #38bdf8 100%);
+  box-shadow: 0 0 12px rgba(255, 99, 99, 0.6);
+  transition: width 0.08s linear;
+}
+
+.kode-scroll-counter {
+  font-family: var(--rc-font-mono);
+  font-size: 11.5px;
+  color: var(--rc-text-muted);
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.04em;
+}
+
+/* Right-Edge Chapter Pager */
+.kode-pager {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 7px;
+  border-radius: 999px;
+  background: rgba(15, 16, 20, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.kode-pager-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--rc-text-muted);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.kode-pager-arrow:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.kode-pager-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+}
+
+.kode-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.24);
+  transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kode-dot.active {
+  height: 22px;
+  background: #ff6363;
+  box-shadow: 0 0 12px rgba(255, 99, 99, 0.7);
+}
+
+.kode-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(15, 16, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+  font-size: 11.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.kode-dot:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Scroll Stagger Reveal & Card Pointer Spotlight */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px) scale(0.988);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* HR / Boss 5-Second Executive KPI Strip */
+.rc-kpi-strip {
+  margin: 28px auto 0;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rc-kpi-item {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.rc-kpi-val {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.rc-kpi-label {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--rc-text-muted);
+}
+
+/* Full-Page Slide Sections (整页翻页排版节奏) */
+@media (min-width: 961px) {
+  .rc-fullpage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .rc-hero.rc-fullpage {
+    padding: 86px 0 36px;
+  }
+}
+
+/* STAR Bullets inside Expanded Project Cards */
+.rc-star-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-star-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--rc-text-muted);
+}
+
+.rc-star-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 138, 138, 0.75);
+}
+
+.rc-star-list li strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.rc-chip--ok {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.rc-role-subline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.rc-role-subline .rc-role-title {
+  margin-top: 0;
+}
+
+.rc-role-value-tag {
+  font-size: 12px;
+  color: #d4d4d8;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rc-footer--inline {
+  margin-top: 44px;
+  padding-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .rc-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1180px) {
+  .kode-pager { display: none; }
+}
+
+.rc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Buttons & KBD Chips (Raycast Signature)
+   ========================================================================== */
+.rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.rc-btn:active {
+  transform: scale(0.98);
+}
+
+.rc-btn--sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.rc-btn--lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+
+.rc-btn--primary {
+  background: #ffffff;
+  color: #07080a;
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.15);
+}
+
+.rc-btn--primary:hover {
+  background: #f2f3f5;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.22);
+}
+
+.rc-btn--primary .rc-kbd {
+  background: rgba(7, 8, 10, 0.08);
+  border-color: rgba(7, 8, 10, 0.14);
+  color: #27272a;
+}
+
+.rc-btn--secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.rc-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.rc-btn--ghost {
+  background: transparent;
+  color: var(--rc-text-muted);
+}
+
+.rc-btn--ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rc-kbd {
+  font-family: var(--rc-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+}
+
+/* ==========================================================================
+   Hero Section & Raycast Showcase Frame (with 3D Smooth Silver H)
+   ========================================================================== */
+.rc-hero {
+  padding: 72px 0 48px;
+  text-align: center;
+}
+
+.rc-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: #e4e4e7;
+  margin-bottom: 24px;
+}
+
+.rc-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+.rc-pill-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.rc-pill-accent {
+  color: #ff8a8a;
+  font-weight: 500;
+}
+
+.rc-hero-title {
+  margin: 0 auto 20px;
+  max-width: 820px;
+  font-size: clamp(36px, 5.4vw, 64px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 15%, rgba(255, 255, 255, 0.68) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rc-hero-subtitle {
+  margin: 0 auto 30px;
+  max-width: 650px;
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--rc-text-muted);
+}
+
+.rc-hero-subtitle strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.rc-hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rc-hero-meta {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--rc-text-subtle);
+}
+
+.rc-hero-meta strong {
+  color: #d4d4d8;
+  font-weight: 500;
+}
+
+.rc-dot-sep {
+  opacity: 0.45;
+}
+
+/* Borderless Floating 3D H Stage (Zero Frame, Pure 3D + Rotational Trails) */
+.rc-h-stage {
+  position: relative;
+  margin: 28px auto 0;
+  width: 100%;
+  max-width: 780px;
+  height: clamp(320px, 46vh, 440px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.rc-stage-spotlight {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(129, 140, 248, 0.12) 38%, rgba(255, 99, 99, 0.08) 58%, transparent 74%);
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rc-trail-canvas,
+.rc-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.rc-trail-canvas {
+  z-index: 1;
+}
+
+.rc-webgl-canvas {
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Section Headers (Clean Tight Rhythm — Zero Empty Voids)
+   ========================================================================== */
+.rc-section {
+  padding: 84px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rc-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.rc-eyebrow {
+  font-family: var(--rc-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--rc-accent);
+  margin-bottom: 12px;
+}
+
+.rc-section-title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, #ffffff 20%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rc-section-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--rc-text-muted);
+}
+
+/* ==========================================================================
+   Raycast Bento Cards
+   ========================================================================== */
+.rc-card {
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-bg-elevated);
+  border: 1px solid var(--rc-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  padding: 26px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.rc-card:hover {
+  border-color: var(--rc-border-hover);
+  background: var(--rc-bg-hover);
+}
+
+.rc-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rc-bento-3 { grid-column: span 3; }
+.rc-bento-2 { grid-column: span 2; }
+
+.rc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rc-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--rc-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rc-chip {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d4d4d8;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rc-card-title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.rc-card-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--rc-text-muted);
+}
+
+/* ==========================================================================
+   Projects Showcase (Raycast Split Feature Cards)
+   ========================================================================== */
+.rc-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rc-project-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border-radius: var(--rc-radius-xl);
+  background: var(--rc-bg-elevated);
+  border: 1px solid var(--rc-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.rc-project-card:hover {
+  border-color: var(--rc-border-hover);
+  background: var(--rc-bg-hover);
+}
+
+.rc-project-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rc-mono-idx {
+  font-family: var(--rc-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rc-accent);
+  margin-right: 4px;
+}
+
+.rc-project-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.rc-project-desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--rc-text-muted);
+}
+
+.rc-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rc-project-tags span {
+  font-size: 12px;
+  color: #e4e4e7;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rc-project-media {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  aspect-ratio: 16 / 10;
+  background: #0d0e12;
+}
+
+.rc-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.rc-project-card:hover .rc-project-media img {
+  transform: scale(1.035);
+}
+
+/* 360° 交互式实景全景漫游容器 */
+.rc-pano-box {
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.rc-pano-box:active {
+  cursor: grabbing;
+}
+
+.rc-pano-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+.rc-pano-fallback {
+  position: relative;
+  z-index: 1;
+}
+
+.rc-pano-box.is-webgl .rc-pano-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-pano-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 8, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #f4f4f5;
+  pointer-events: none;
+}
+
+.rc-pano-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+/* ==========================================================================
+   Core Capabilities 4-Column Grid
+   ========================================================================== */
+.rc-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rc-cap-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rc-cap-num {
+  font-family: var(--rc-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--rc-text-subtle);
+  margin-bottom: 14px;
+}
+
+.rc-cap-chips {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rc-cap-chips span {
+  font-size: 11.5px;
+  color: #d4d4d8;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Work Experience Timeline
+   ========================================================================== */
+.rc-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rc-role-card {
+  padding: 28px 30px;
+}
+
+.rc-role-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rc-role-company {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.rc-role-title {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ff8a8a;
+}
+
+.rc-period-badge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.rc-role-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rc-role-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--rc-text-muted);
+}
+
+.rc-role-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.rc-role-list li strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Education & Certifications
+   ========================================================================== */
+.rc-edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rc-edu-school {
+  margin: 4px 0 6px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rc-edu-major {
+  font-size: 15px;
+  color: #ff8a8a;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.rc-cert-card {
+  padding: 8px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rc-cert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rc-cert-row:last-child {
+  border-bottom: none;
+}
+
+.rc-cert-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rc-cert-sub {
+  font-size: 13px;
+  color: var(--rc-text-muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Contact CTA Box & Footer
+   ========================================================================== */
+.rc-section--contact {
+  padding-bottom: 96px;
+}
+
+.rc-cta-box {
+  text-align: center;
+  padding: 52px 32px;
+  border-radius: var(--rc-radius-xl);
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(255, 99, 99, 0.14) 0%, transparent 70%),
+    rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.rc-cta-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, #ffffff 20%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rc-cta-desc {
+  margin: 0 auto 28px;
+  max-width: 580px;
+  font-size: 15.5px;
+  color: var(--rc-text-muted);
+}
+
+.rc-contact-grid {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: left;
+}
+
+.rc-contact-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(7, 8, 10, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rc-contact-label {
+  display: block;
+  font-size: 12px;
+  color: var(--rc-text-subtle);
+  margin-bottom: 6px;
+}
+
+.rc-contact-val {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--rc-font-mono);
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.rc-copy-btn {
+  font-family: var(--rc-font-sans);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.rc-copy-btn:hover,
+.rc-copy-btn.copied {
+  background: #ffffff;
+  color: #07080a;
+  border-color: #ffffff;
+}
+
+.rc-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 28px 0;
+  font-size: 13px;
+  color: var(--rc-text-subtle);
+}
+
+.rc-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rc-footer-left,
+.rc-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .rc-bento-3, .rc-bento-2 { grid-column: span 6; }
+  .rc-project-card { grid-template-columns: 1fr; }
+  .rc-cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-edu-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .rc-nav-links { display: none; }
+  .rc-hide-sm { display: none; }
+  .rc-hero { padding-top: 44px; }
+  .rc-stage-hud { display: none; }
+  .rc-cap-grid, .rc-contact-grid { grid-template-columns: 1fr; }
+  .rc-role-top { flex-direction: column; }
+  .rc-section { padding: 60px 0; }
+}
+
+/* ==========================================================================
+   Print / Export PDF
+   ========================================================================== */
+@media print {
+  .rc-bg-layer, .rc-nav-wrap, .rc-h-stage, .rc-copy-btn, .rc-hero-cta, .kode-mouse-trail, .kode-progress-bar, .kode-pager, .kode-symbol-page, .h-cursor-3d {
+    display: none !important;
+  }
+  .rc-project-deck .rc-project-card {
+    display: grid !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-bottom: 16px;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .rc-hero-title, .rc-section-title, .rc-cta-title {
+    -webkit-text-fill-color: #111827 !important;
+    color: #111827 !important;
+    background: none !important;
+  }
+  .rc-card, .rc-project-card, .rc-cta-box {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .rc-card-title, .rc-project-title, .rc-role-company, .rc-cert-name, .rc-role-list li strong {
+    color: #111827 !important;
+  }
+  .rc-card-text, .rc-project-desc, .rc-role-list li, .rc-section-desc, .rc-hero-subtitle {
+    color: #374151 !important;
+  }
+}
