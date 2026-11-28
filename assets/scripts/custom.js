@@ -55,7 +55,7 @@
       const shards = [];
       const loader = new window.GLTFLoader();
       loader.load(
-        '/wp-content/themes/atoll/assets/webgl/mobile/LetterH_Shattered.glb',
+        './wp-content/themes/atoll/assets/webgl/mobile/LetterH_Shattered.glb',
         (gltf) => {
           const root = gltf.scene;
           const children = root.children.slice();
@@ -270,7 +270,7 @@
 
       const loader = new window.GLTFLoader();
       loader.load(
-        '/wp-content/themes/atoll/assets/webgl/mobile/LetterH.glb',
+        './wp-content/themes/atoll/assets/webgl/mobile/LetterH.glb',
         (gltf) => {
           const model = gltf.scene;
           model.scale.set(0.98, 0.98, 0.98);
